@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Please Don’t Let Today Define Us</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Nunito',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(180deg,#fff6fb,#fefcff,#f7f0ff);
+overflow-x:hidden;
+color:#5c4664;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:30px 20px;
+text-align:center;
+position:relative;
+}
+
+h1,h2{
+line-height:1.3;
+}
+
+p{
+max-width:700px;
+line-height:1.8;
+font-size:1.08rem;
+margin:10px auto;
+}
+
+button,a.btn{
+border:none;
+outline:none;
+text-decoration:none;
+background:linear-gradient(135deg,#ff9ccf,#cfa9ff);
+color:white;
+padding:15px 28px;
+border-radius:50px;
+font-size:1rem;
+font-weight:800;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(255,155,210,.25);
+transition:.3s;
+display:inline-block;
+margin:10px;
+}
+
+button:hover,a.btn:hover{
+transform:translateY(-3px) scale(1.03);
+}
+
+.glass{
+background:rgba(255,255,255,.55);
+backdrop-filter:blur(14px);
+border:1px solid rgba(255,255,255,.6);
+border-radius:28px;
+padding:28px;
+box-shadow:0 10px 30px rgba(209,170,255,.18);
+max-width:850px;
+width:100%;
+}
+
+.big{
+font-size:2.2rem;
+font-weight:800;
+margin-bottom:20px;
+color:#7c4f8d;
+}
+
+.smallpink{
+color:#d06ca3;
+font-weight:700;
+}
+
+.nick{
+font-size:1.3rem;
+margin:6px 0;
+color:#b15b92;
+font-weight:800;
+}
+
+.hearts span,
+.stars span{
+position:fixed;
+pointer-events:none;
+animation:float 10s linear infinite;
+opacity:.6;
+}
+
+.hearts span{
+font-size:18px;
+}
+
+.stars span{
+font-size:12px;
+color:#fff;
+text-shadow:0 0 10px #fff;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(.4);
+opacity:0;
+}
+20%{opacity:.8;}
+100%{
+transform:translateY(-10vh) scale(1.1);
+opacity:0;
+}
+}
+
+.typewriter{
+border-right:3px solid #d78ab3;
+white-space:pre-line;
+overflow:hidden;
+max-width:760px;
+}
+
+.player{
+margin-top:25px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:18px;
+}
+
+.vinyl{
+width:140px;
+height:140px;
+border-radius:50%;
+background:radial-gradient(circle,#444 15%,#111 35%,#222 65%,#000 100%);
+position:relative;
+animation:spin 5s linear infinite;
+animation-play-state:paused;
+box-shadow:0 0 25px rgba(0,0,0,.15);
+}
+
+.vinyl::after{
+content:'';
+width:26px;
+height:26px;
+background:#ffc4df;
+border-radius:50%;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.playing{
+animation-play-state:running;
+}
+
+@keyframes spin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:16px;
+width:100%;
+margin-top:25px;
+}
+
+.card{
+background:white;
+padding:22px;
+border-radius:22px;
+box-shadow:0 8px 20px rgba(218,182,255,.18);
+font-weight:700;
+color:#7b5b85;
+animation:fadeup 1s ease both;
+}
+
+@keyframes fadeup{
+from{opacity:0;transform:translateY(25px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.finaltext{
+font-size:1.35rem;
+line-height:1.9;
+font-weight:700;
+color:#7c4f8d;
+}
+
+footer{
+padding:20px;
+text-align:center;
+font-size:.9rem;
+color:#b899c3;
+}
+
+#confetti{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+z-index:999;
+}
+
+.conf{
+position:absolute;
+width:10px;
+height:16px;
+top:-20px;
+animation:fall 4s linear forwards;
+border-radius:3px;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+}
+
+.sparkle{
+position:fixed;
+width:8px;
+height:8px;
+border-radius:50%;
+background:white;
+box-shadow:0 0 12px white;
+pointer-events:none;
+z-index:9999;
+opacity:.8;
+}
+
+@media(max-width:768px){
+.big{font-size:1.7rem;}
+p{font-size:1rem;}
+.nick{font-size:1.1rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+<div class="stars"></div>
+<div id="confetti"></div>
+
+<!-- Screen 1 -->
+<section>
+<div class="glass">
+<h1 class="big">For My Sweetest Girl 💗</h1>
+
+<div class="nick">For my Sindhumani...</div>
+<div class="nick">For my Panjumittaaii...</div>
+<div class="nick">For my Thangoo...</div>
+<div class="nick">For my Chella Kuyileeeee...</div>
+
+<p class="smallpink" style="margin-top:18px;">Please read this till the end.</p>
+
+<a href="#screen2" class="btn">Open My Heart 💗</a>
+</div>
+</section>
+
+<!-- Screen 2 -->
+<section id="screen2">
+<div class="glass">
+<h2 class="big">Honest Acceptance</h2>
+
+<p id="typeText" class="typewriter"></p>
+
+<a href="#screen3" class="btn">Continue 🌸</a>
+</div>
+</section>
+
+<!-- Screen 3 -->
+<section id="screen3">
+<div class="glass">
+<h2 class="big">This Is From My Heart 🎵</h2>
+
+<p>I made this with feelings I should have expressed better.</p>
+
+<div class="player">
+<div class="vinyl" id="vinyl"></div>
+
+<button onclick="toggleSong()">Play Our Song 🎵</button>
+
+<audio id="song">
+<source src="our-song.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<a href="#screen4" class="btn">Next 💗</a>
+</div>
+</section>
+
+<!-- Screen 4 -->
+<section id="screen4">
+<div class="glass">
+<h2 class="big">What You Mean To Me</h2>
+
+<div class="cards">
+<div class="card">You are home in a long-distance world.</div>
+<div class="card">You are softness in my rough days.</div>
+<div class="card">You are the voice I wait for.</div>
+<div class="card">You are not “just someone” to me.</div>
+<div class="card">You are deeply important to me.</div>
+</div>
+
+<a href="#screen5" class="btn">Continue 🌷</a>
+</div>
+</section>
+
+<!-- Screen 5 -->
+<section id="screen5">
+<div class="glass">
+<h2 class="big">Regret + Promise</h2>
+
+<p>I can’t erase this morning.</p>
+<p>But I can change how I love you from this moment.</p>
+<p>I want to communicate better.</p>
+<p>I want to protect your heart, not wound it.</p>
+
+<a href="#screen6" class="btn">One Last Thing 💗</a>
+</div>
+</section>
+
+<!-- Screen 6 -->
+<section id="screen6">
+<div class="glass">
+<h2 class="big">If Your Heart Still Has Space For Me...</h2>
+
+<p class="finaltext">
+Can we talk again?<br>
+Not as strangers.<br>
+Not as “just friends.”<br>
+As us. 💗
+</p>
+
+<div style="margin-top:20px;">
+<a class="btn" href="tel:+919025719394">Call Me When Ready ☎️</a>
+<button onclick="forgive()">Forgive This Idiot 🥺</button>
+</div>
+</div>
+</section>
+
+<footer>
+Made with love, regret, and hope.
+</footer>
+
+<script>
+/* Floating Hearts */
+for(let i=0;i<18;i++){
+let s=document.createElement("span");
+s.innerHTML="💗";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(7+Math.random()*6)+"s";
+s.style.fontSize=(14+Math.random()*14)+"px";
+document.querySelector(".hearts").appendChild(s);
+}
+
+/* Stars */
+for(let i=0;i<22;i++){
+let s=document.createElement("span");
+s.innerHTML="✦";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(8+Math.random()*7)+"s";
+document.querySelector(".stars").appendChild(s);
+}
+
+/* Typewriter */
+const text=`Today, I hurt you.
+
+Not because you deserved it...
+But because I failed to control my pain and words.
+
+I said things no loving person should say in anger.
+
+Especially saying “let’s just be friends”...
+
+I know how deeply that could hurt you.`;
+
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typeText").innerHTML += text.charAt(i);
+i++;
+setTimeout(type,32);
+}
+}
+setTimeout(type,700);
+
+/* Song */
+function toggleSong(){
+const song=document.getElementById("song");
+const vinyl=document.getElementById("vinyl");
+
+if(song.paused){
+song.play();
+vinyl.classList.add("playing");
+}else{
+song.pause();
+vinyl.classList.remove("playing");
+}
+}
+
+document.getElementById("song").onended=function(){
+document.getElementById("vinyl").classList.remove("playing");
+}
+
+/* Forgive */
+function forgive(){
+launchConfetti();
+alert("Thank you for giving us another chance 💗");
+}
+
+/* Confetti */
+function launchConfetti(){
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.classList.add("conf");
+c.style.left=Math.random()*100+"vw";
+c.style.background=["#ff9fcf","#d8b4ff","#fff0a8","#ffc7e6","#bde7ff"][Math.floor(Math.random()*5)];
+c.style.animationDuration=(2+Math.random()*2)+"s";
+document.getElementById("confetti").appendChild(c);
+
+setTimeout(()=>c.remove(),4000);
+}
+}
+
+/* Sparkle Cursor */
+document.addEventListener("mousemove",e=>{
+let sp=document.createElement("div");
+sp.className="sparkle";
+sp.style.left=e.clientX+"px";
+sp.style.top=e.clientY+"px";
+document.body.appendChild(sp);
+setTimeout(()=>sp.remove(),500);
+});
+</script>
+
+</body>
+</html>
